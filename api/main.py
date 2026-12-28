@@ -150,6 +150,7 @@ async def upload_image(file: UploadFile = File(...)) -> dict[str, Any]:
         raise HTTPException(status_code=422, detail={"message": "Image failed quality validation.", "quality": qr.to_dict()})
 
     upload_id = str(uuid.uuid4())
+    UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
     saved_path = UPLOADS_DIR / f"{upload_id}{ext}"
     saved_path.write_bytes(raw)
     return {
@@ -200,6 +201,8 @@ async def inspect_image(
         )
 
     inspection_id = str(uuid.uuid4())
+    UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+    OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
     raw_path = UPLOADS_DIR / f"{inspection_id}{ext}"
     raw_path.write_bytes(raw)
 
