@@ -1,0 +1,68 @@
+{
+  "in_domain": {
+    "weights": "models\\detection\\best.pt",
+    "data_yaml": "datasets\\processed\\smartinspect_yolo\\data.yaml",
+    "split": "test",
+    "imgsz": 416,
+    "overall": {
+      "precision": 0.486,
+      "recall": 0.4475,
+      "f1": 0.466,
+      "mAP50": 0.4427,
+      "mAP50-95": 0.2454
+    },
+    "per_class": {
+      "crack": {
+        "precision": 0.4721,
+        "recall": 0.0368,
+        "f1": 0.0683,
+        "mAP50": 0.1811,
+        "mAP50-95": 0.0693
+      },
+      "scratch": {
+        "precision": 0.5652,
+        "recall": 0.7483,
+        "f1": 0.644,
+        "mAP50": 0.7422,
+        "mAP50-95": 0.5278
+      },
+      "white_spot": {
+        "precision": 0.3529,
+        "recall": 0.2925,
+        "f1": 0.3199,
+        "mAP50": 0.2459,
+        "mAP50-95": 0.0638
+      },
+      "edge_chip": {
+        "precision": 0.3501,
+        "recall": 0.2745,
+        "f1": 0.3077,
+        "mAP50": 0.1665,
+        "mAP50-95": 0.091
+      },
+      "surface_smudge": {
+        "precision": 0.6897,
+        "recall": 0.8856,
+        "f1": 0.7754,
+        "mAP50": 0.8778,
+        "mAP50-95": 0.4753
+      }
+    }
+  },
+  "ood_datacluster": {
+    "benchmark": "DataCluster Free Sample (real-world handheld OOD, image-level)",
+    "total_images": 298,
+    "conf_threshold": 0.25,
+    "imgsz": 416,
+    "any_defect_counts": {
+      "TP": 40,
+      "FP": 0,
+      "FN": 251,
+      "TN": 7
+    },
+    "any_defect_recall": 0.1375,
+    "crack_only_recall": 0.0,
+    "good_images_specificity": 1.0,
+    "note": "DataCluster annotations are whole-phone boxes, so box-IoU mAP against SSGD/MSD localized defect boxes is invalid; image-level recall measures cross-domain transfer honestly."
+  }
+}

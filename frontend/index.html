@@ -126,8 +126,9 @@
           <label class="row">
             <span>Inference Resolution</span>
             <select id="imgszSelect">
-              <option value="640">640 px (baseline / fast)</option>
-              <option value="960" selected>960 px (recommended for tiny defects)</option>
+              <option value="416" selected>416 px (current local CPU baseline)</option>
+              <option value="640">640 px (Colab baseline)</option>
+              <option value="960">960 px (Colab high-res / tiny defects)</option>
               <option value="1280">1280 px (high detail / slower)</option>
             </select>
           </label>

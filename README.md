@@ -138,5 +138,38 @@ docker run -p 8000:8000 -v $(pwd)/models/detection:/app/models/detection smartin
 
 ---
 
-## Evaluation Status
-> **Model training metrics are pending Phase 4 GPU execution.** No unverified or synthetic metrics are reported here. Once `best.pt` is trained and evaluated, real Precision, Recall, F1, mAP@50, mAP@50-95, confusion matrices, error analysis, and DataCluster OOD recall will be recorded under `reports/`.
+## Evaluation Status — Preliminary Local CPU Baseline (Real Executed Results)
+
+> **Base model:** COCO-pretrained `yolo11n.pt` (transfer learning — **NOT** trained from scratch).  
+> **Hardware / Budget:** AMD Ryzen 7 5700U CPU (`24.47 min`), **600 stratified train / 180 val images**, `imgsz=416`, `epochs=10`, `batch=16`.  
+> **Evaluated on:** Full **547-image held-out in-domain test split** (`1,000` instances, `0` leaked groups) + **298-image held-out real-world handheld DataCluster OOD benchmark**.
+
+### In-Domain Held-Out Test Split (`reports/eval_best_416.json`)
+
+| Class | Precision | Recall | F1-score | mAP@50 | mAP@50-95 |
+|---|---:|---:|---:|---:|---:|
+| `surface_smudge` | 0.690 | 0.886 | 0.775 | **0.878** | 0.475 |
+| `scratch` | 0.565 | 0.748 | 0.644 | **0.742** | 0.528 |
+| `white_spot` | 0.353 | 0.293 | 0.320 | 0.246 | 0.064 |
+| `crack` | 0.472 | 0.037 | 0.068 | 0.181 | 0.069 |
+| `edge_chip` | 0.350 | 0.275 | 0.308 | 0.167 | 0.091 |
+| **OVERALL (`all`)** | **0.486** | **0.448** | **0.466** | **0.443** | **0.245** |
+
+*CPU inference speed: **19.9 ms/image**.*
+
+### Cross-Domain Real-World Handheld OOD Benchmark (`DataCluster`, 298 images)
+
+| Metric | Value | Interpretation |
+|---|---:|---|
+| Any-defect recall (`conf=0.25`) | **13.75%** (`TP=40, FN=251`) | Quantitatively confirms the industrial-to-consumer domain gap predicted in Phase 1 |
+| Crack-only recall | **0.00%** | Thin fractures at `416px` + lab-only training do not transfer to handheld photos |
+| Good-image specificity | **100.0%** (`TN=7, FP=0`) | Zero false positives on intact handheld samples |
+
+### Key Error Analysis & Next Experiment
+- **Why `surface_smudge` (0.878) and `scratch` (0.742) are already strong while `crack` (0.181) and `white_spot` (0.246) lag:** **31.2%** of SSGD defect boxes are `<0.1%` of image area. Downsampling `1500×1000` macro images to **`416px`** crushes thin cracks and tiny spots to just a few pixels.
+- **Full GPU run ready:** Upload `smartinspect_yolo.zip` and run [`notebooks/train_yolo_experiments.ipynb`](notebooks/train_yolo_experiments.ipynb) (`yolo11s@960`, all `2,552` train images, `80` epochs) per [`notebooks/COLAB_GUIDE.md`](notebooks/COLAB_GUIDE.md) to measure the real gain from higher resolution + full data.
+
+### Baseline Visuals
+- ![CPU Baseline Metrics](reports/cpu_baseline_metrics.png)
+- ![Live Sample Detection](reports/sample_live_detection.jpg)
+- [Training Curves (SVG)](reports/cpu_baseline/results.svg) | [Test Confusion Matrix (SVG)](reports/cpu_baseline/test_confusion_matrix_normalized.svg) | [Test PR Curve (SVG)](reports/cpu_baseline/test_BoxPR_curve.svg)

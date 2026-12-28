@@ -1,0 +1,13 @@
+{
+  "run_name": "local_cpu_yolo11n_416",
+  "pretrained_base": "yolo11n.pt (COCO transfer learning \u2014 NOT from scratch)",
+  "device": "cpu (AMD Ryzen 7 5700U, 8C/16T)",
+  "train_subset_images": 600,
+  "val_subset_images": 180,
+  "imgsz": 416,
+  "epochs": 10,
+  "batch": 16,
+  "elapsed_minutes": 24.47,
+  "weights_saved": "models\\detection\\best.pt",
+  "note": "Preliminary local CPU baseline to verify end-to-end training, evaluation, and live UI inference. Run notebooks/train_yolo_experiments.ipynb on T4 GPU for full 2,552-image @ 960px results."
+}

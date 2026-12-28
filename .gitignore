@@ -25,7 +25,7 @@ datasets/processed/
 *.7z
 
 # Model weights & training runs (track via Releases / DVC / Drive / LFS)
-models/detection/*.pt
+*.pt
 models/detection/*.onnx
 runs/
 wandb/
