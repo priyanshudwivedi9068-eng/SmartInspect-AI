@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+
+# Datasets (DO NOT commit ~3.7 GB raw or processed images)
+datasets/raw/
+datasets/processed/
+*.zip
+*.tar.gz
+*.7z
+
+# Model weights & training runs (track via Releases / DVC / Drive / LFS)
+models/detection/*.pt
+models/detection/*.onnx
+runs/
+wandb/
+
+# Generated inspection uploads / runtime artifacts
+data/uploads/
+data/outputs/
+data/*.db
+*.sqlite3
+
+# Jupyter / IDE / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__MACOSX/
+*.log
+
+# Large local artifacts (keep curated report PNGs in research/ & reports/)
+tmp/
+scratch/

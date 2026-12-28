@@ -1,0 +1,80 @@
+project:
+  name: "SmartInspect AI"
+  version: "1.0.0"
+  scope: "Computer Vision Smartphone Damage Detection (pure CV; no RAG)"
+  seed: 42
+
+paths:
+  raw_ssgd: "datasets/raw/ssgd/extracted/SSGD"
+  raw_msd: "datasets/raw/msd/extracted"
+  raw_datacluster: "datasets/raw/datacluster_cracked/extracted"
+  processed_yolo: "datasets/processed/smartinspect_yolo"
+  processed_ood: "datasets/processed/ood_datacluster"
+  research_dir: "research"
+  models_dir: "models/detection"
+  reports_dir: "reports"
+  uploads_dir: "data/uploads"
+  outputs_dir: "data/outputs"
+
+taxonomy:
+  # Evidence-based unified 5-class localized defect taxonomy verified in Phase 2.
+  # Back-glass damage and body dent are intentionally excluded (no verified public bbox data).
+  # SSGD 'ok' (757) and MSD 'good' (20) are included as empty-label negative backgrounds.
+  # Rare SSGD classes 'pomo' (78) and 'louguang' (74) are tracked separately for optional ablation.
+  names:
+    0: "crack"
+    1: "scratch"
+    2: "white_spot"
+    3: "edge_chip"
+    4: "surface_smudge"
+
+  ssgd_xml_to_id:
+    liewen: 0       # crack (1,775)
+    huahen: 1       # scratch (771)
+    baidian: 2      # white_spot (855)
+    bengque: 3      # edge_chip / broken (338)
+    wuzi: 4         # blot / stain (23) -> surface_smudge
+    # ok -> empty label file (clean negative background)
+    # pomo (78) & louguang (74) excluded from core 5-class set by default (logged for ablation)
+
+  msd_index_to_id:
+    # Verified programmatically via MSD mask palette audit before conversion
+    scratch: 1
+    oil: 4
+    stain: 4
+
+  min_mask_component_px: 16
+  phash_group_threshold: 6
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+
+quality_checks:
+  min_width: 224
+  min_height: 224
+  max_file_size_mb: 20.0
+  allowed_extensions: [".jpg", ".jpeg", ".png", ".webp"]
+  blur_laplacian_warn: 60.0
+  dark_mean_luma_warn: 30.0
+  bright_mean_luma_warn: 235.0
+  glare_saturation_pct_warn: 25.0
+
+detection:
+  # Default weights path (place Colab/Kaggle trained best.pt here after Phase 4 GPU run)
+  weights_path: "models/detection/best.pt"
+  fallback_pretrained: "yolo11s.pt"
+  imgsz_baseline: 640
+  imgsz_improved: 960
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+
+triage:
+  # Transparent rule-based visual extent proxy (NOT fabricated clinical severity ground truth).
+  # Explicitly states that RGB images cannot verify internal hardware/digitizer/OLED functionality.
+  high_impact_classes: ["crack", "edge_chip"]
+  cleanable_classes: ["surface_smudge"]
+  minor_area_pct: 1.0
+  moderate_area_pct: 8.0

@@ -1,0 +1,433 @@
+{
+  "ssgd": {
+    "total_images": 2504,
+    "station_images": {
+      "lb101": 1258,
+      "lb201": 1246
+    },
+    "ok_only_images": 757,
+    "defect_images": 1747,
+    "multi_defect_class_images": 318,
+    "total_xml_objects": 4671,
+    "total_defect_boxes_excl_ok": 3914,
+    "resolutions": {
+      "1500x1000": 2504
+    },
+    "color_modes": {
+      "RGB": 2504
+    },
+    "exif_non_default_orientation": 0,
+    "issues": {
+      "lb101_img_without_xml": 0,
+      "lb101_xml_without_img": 0,
+      "lb201_img_without_xml": 0,
+      "lb201_xml_without_img": 0
+    },
+    "classes_lb101": {
+      "liewen": 988,
+      "ok": 478,
+      "huahen": 304,
+      "bengque": 175,
+      "baidian": 99,
+      "louguang": 63,
+      "pomo": 18,
+      "wuzi": 10
+    },
+    "classes_lb201": {
+      "liewen": 787,
+      "baidian": 756,
+      "huahen": 467,
+      "ok": 279,
+      "bengque": 163,
+      "pomo": 60,
+      "wuzi": 13,
+      "louguang": 11
+    },
+    "classes_total": {
+      "liewen": 1775,
+      "baidian": 855,
+      "huahen": 771,
+      "ok": 757,
+      "bengque": 338,
+      "pomo": 78,
+      "louguang": 74,
+      "wuzi": 23
+    },
+    "shared_2part_prefixes_lb101_lb201": 13,
+    "tiny_defect_boxes_lt_0.1pct": 1223,
+    "huge_defect_boxes_gt_60pct": 2,
+    "avg_defect_boxes_per_defect_img": 2.24,
+    "official_json_audit": {
+      "lb101": {
+        "categories": [
+          {
+            "name": "crack",
+            "id": 1
+          },
+          {
+            "name": "spot",
+            "id": 2
+          },
+          {
+            "name": "broken",
+            "id": 3
+          },
+          {
+            "name": "scratch",
+            "id": 4
+          },
+          {
+            "name": "light-leakage",
+            "id": 5
+          },
+          {
+            "name": "broken-membrane",
+            "id": 6
+          },
+          {
+            "name": "blot",
+            "id": 7
+          }
+        ],
+        "ann_counts_by_json_name": {
+          "crack": 988,
+          "broken": 304,
+          "spot": 175,
+          "scratch": 99,
+          "light-leakage": 63,
+          "blot": 18,
+          "broken-membrane": 10
+        },
+        "fold1_train": 1006,
+        "fold1_val": 252,
+        "fold1_val_prefixes": 137,
+        "fold1_val_prefixes_also_in_train": 78,
+        "fold1_prefix_leakage_pct": 56.9
+      },
+      "lb201": {
+        "categories": [
+          {
+            "name": "light-leakage",
+            "id": 1
+          },
+          {
+            "name": "crack",
+            "id": 2
+          },
+          {
+            "name": "spot",
+            "id": 3
+          },
+          {
+            "name": "broken",
+            "id": 4
+          },
+          {
+            "name": "scratch",
+            "id": 5
+          },
+          {
+            "name": "blot",
+            "id": 6
+          },
+          {
+            "name": "broken-membrane",
+            "id": 7
+          }
+        ],
+        "ann_counts_by_json_name": {
+          "crack": 787,
+          "broken": 756,
+          "spot": 467,
+          "scratch": 163,
+          "light-leakage": 60,
+          "blot": 13,
+          "broken-membrane": 11
+        },
+        "fold1_train": 996,
+        "fold1_val": 250,
+        "fold1_val_prefixes": 187,
+        "fold1_val_prefixes_also_in_train": 102,
+        "fold1_prefix_leakage_pct": 54.5
+      }
+    }
+  },
+  "msd": {
+    "total_images": 1220,
+    "class_image_counts": {
+      "oil": 400,
+      "scratch": 400,
+      "stain": 400,
+      "good": 20
+    },
+    "total_derived_bboxes_ge16px": 3104,
+    "derived_bboxes_by_class": {
+      "oil": 559,
+      "scratch": 1395,
+      "stain": 1150
+    },
+    "avg_components_per_img": {
+      "oil": 1.4,
+      "scratch": 3.49,
+      "stain": 2.88
+    },
+    "max_components_per_img": {
+      "oil": 5,
+      "scratch": 8,
+      "stain": 7
+    },
+    "median_mask_area_pct": {
+      "oil": 1.311,
+      "scratch": 0.329,
+      "stain": 0.06
+    },
+    "mask_modes": {
+      "P": 1200
+    },
+    "mask_unique_values": {
+      "oil": [
+        0,
+        1,
+        2
+      ],
+      "scratch": [
+        0,
+        2,
+        3
+      ],
+      "stain": [
+        0,
+        2
+      ]
+    },
+    "resolutions": {
+      "1920x1080": 1220
+    },
+    "color_modes": {
+      "RGB": 1220
+    },
+    "issues": {
+      "mask_tiny_specks_lt_16px": 26
+    },
+    "tiny_derived_boxes_lt_0.1pct": 1274,
+    "huge_derived_boxes_gt_60pct": 0
+  },
+  "datacluster": {
+    "total_images": 300,
+    "total_boxes": 301,
+    "class_counts": {
+      "cracked_screen": 286,
+      "damaged": 8,
+      "good": 7
+    },
+    "unique_resolutions": 37,
+    "top_5_resolutions": [
+      [
+        "2448x3264",
+        103
+      ],
+      [
+        "3120x4160",
+        60
+      ],
+      [
+        "3000x4000",
+        33
+      ],
+      [
+        "3024x4032",
+        18
+      ],
+      [
+        "3096x4128",
+        16
+      ]
+    ],
+    "color_modes": {
+      "RGB": 299
+    },
+    "exif_non_default_orientation": 264,
+    "xml_vs_raw_size_mismatch": 93,
+    "xml_vs_exif_transposed_size_mismatch": 0,
+    "issues": {
+      "img_without_xml": 0,
+      "xml_without_img": 0,
+      "corrupt_images": 1,
+      "empty_xml": 1
+    },
+    "median_box_area_pct": 47.11,
+    "huge_boxes_gt_60pct": 86,
+    "tiny_boxes_lt_0.1pct": 0
+  },
+  "duplicates_and_leakage": {
+    "total_images_hashed": 4023,
+    "exact_md5_duplicate_groups": 1,
+    "exact_md5_examples": [
+      [
+        "msd:scratch:Scr_0075",
+        "msd:scratch:Scr_0159"
+      ]
+    ],
+    "phash_near_dup_pairs_hamming_le_6": 218,
+    "phash_pairs_by_dataset": {
+      "SSGD==SSGD": 2,
+      "MSD==MSD": 216
+    },
+    "cross_dataset_phash_pairs": 0,
+    "cross_dataset_examples": [],
+    "ssgd_cross_station_phash_pairs": 1,
+    "ssgd_diff_prefix_phash_pairs": 2,
+    "sample_phash_pairs": [
+      {
+        "a_uid": "ssgd:lb101:080917-3353-855-2-102_ng_9",
+        "b_uid": "ssgd:lb201:080917-2856-574-3-201_ng_12",
+        "a_dataset": "SSGD",
+        "b_dataset": "SSGD",
+        "a_split_group": "080917-3353",
+        "b_split_group": "080917-2856",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "ssgd:lb201:063016-4950-669-2-201_ng_66",
+        "b_uid": "ssgd:lb201:071817-2417-059-1-201_ng_65",
+        "a_dataset": "SSGD",
+        "b_dataset": "SSGD",
+        "a_split_group": "063016-4950",
+        "b_split_group": "071817-2417",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:oil:Oil_0023",
+        "b_uid": "msd:oil:Oil_0025",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "oil_Oil_0023",
+        "b_split_group": "oil_Oil_0025",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:oil:Oil_0027",
+        "b_uid": "msd:oil:Oil_0053",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "oil_Oil_0027",
+        "b_split_group": "oil_Oil_0053",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:oil:Oil_0031",
+        "b_uid": "msd:oil:Oil_0032",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "oil_Oil_0031",
+        "b_split_group": "oil_Oil_0032",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:oil:Oil_0031",
+        "b_uid": "msd:stain:Sta_0148",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "oil_Oil_0031",
+        "b_split_group": "stain_Sta_0148",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:oil:Oil_0032",
+        "b_uid": "msd:stain:Sta_0148",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "oil_Oil_0032",
+        "b_split_group": "stain_Sta_0148",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:oil:Oil_0058",
+        "b_uid": "msd:stain:Sta_0184",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "oil_Oil_0058",
+        "b_split_group": "stain_Sta_0184",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:oil:Oil_0058",
+        "b_uid": "msd:stain:Sta_0185",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "oil_Oil_0058",
+        "b_split_group": "stain_Sta_0185",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:stain:Sta_0184",
+        "b_uid": "msd:stain:Sta_0185",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "stain_Sta_0184",
+        "b_split_group": "stain_Sta_0185",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:oil:Oil_0302",
+        "b_uid": "msd:oil:Oil_0303",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "oil_Oil_0302",
+        "b_split_group": "oil_Oil_0303",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:scratch:Scr_0005",
+        "b_uid": "msd:scratch:Scr_0006",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "scratch_Scr_0005",
+        "b_split_group": "scratch_Scr_0006",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:scratch:Scr_0005",
+        "b_uid": "msd:scratch:Scr_0010",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "scratch_Scr_0005",
+        "b_split_group": "scratch_Scr_0010",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:scratch:Scr_0006",
+        "b_uid": "msd:scratch:Scr_0010",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "scratch_Scr_0006",
+        "b_split_group": "scratch_Scr_0010",
+        "hamming": 0,
+        "same_md5": false
+      },
+      {
+        "a_uid": "msd:scratch:Scr_0016",
+        "b_uid": "msd:scratch:Scr_0017",
+        "a_dataset": "MSD",
+        "b_dataset": "MSD",
+        "a_split_group": "scratch_Scr_0016",
+        "b_split_group": "scratch_Scr_0017",
+        "hamming": 0,
+        "same_md5": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+"""SmartInspect AI detection package."""

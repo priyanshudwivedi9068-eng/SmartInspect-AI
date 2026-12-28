@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartInspect AI — Smartphone Damage Detection</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem; }
+    h1 { font-size: 1.75rem; letter-spacing: -0.02em; }
+    h1 span { color: var(--accent); }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem; }
+    .badge {
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { border-color: var(--ok); color: var(--ok); }
+    .badge.warn { border-color: var(--warn); color: var(--warn); }
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 1.25rem; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+    .dropzone {
+      border: 2px dashed #334155;
+      border-radius: 12px;
+      padding: 1.8rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      margin-bottom: 1rem;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: rgba(56, 189, 248, 0.06); }
+    .dropzone p { color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; }
+    input[type="file"] { display: none; }
+    .controls { display: grid; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.88rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    select {
+      background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.35rem 0.6rem;
+    }
+    button.primary {
+      width: 100%; padding: 0.8rem 1rem; border: none; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .preview-box {
+      background: #090d16; border: 1px solid var(--border); border-radius: 12px;
+      min-height: 320px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; margin-bottom: 1rem; color: var(--muted); font-size: 0.9rem;
+    }
+    .preview-box img { max-width: 100%; max-height: 520px; object-fit: contain; display: block; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
+    @media (max-width: 600px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .metric {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.7rem; text-align: center;
+    }
+    .metric .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric .val { font-size: 1.05rem; font-weight: 700; margin-top: 0.2rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.75rem; }
+    th, td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; }
+    .alert {
+      border-radius: 10px; padding: 0.8rem 0.95rem; font-size: 0.85rem; margin-top: 0.8rem;
+      line-height: 1.45;
+    }
+    .alert.warn { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .alert.err { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+    .alert.info { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Smart<span>Inspect</span> AI</h1>
+        <p class="subtitle">Computer Vision Smartphone Damage Detection &amp; Quality Assessment</p>
+      </div>
+      <div id="healthBadge" class="badge">Checking API status…</div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div id="dropzone" class="dropzone">
+          <strong id="fileLabel">Click or drop smartphone image</strong>
+          <p>JPG, PNG, or WEBP (min 224×224, max 20 MB)</p>
+          <input id="fileInput" type="file" accept=".jpg,.jpeg,.png,.webp" />
+        </div>
+
+        <div class="controls">
+          <label class="row">
+            <span>LAB CLAHE Contrast Enhancement</span>
+            <input id="claheToggle" type="checkbox" checked />
+          </label>
+          <label class="row">
+            <span>Inference Resolution</span>
+            <select id="imgszSelect">
+              <option value="640">640 px (baseline / fast)</option>
+              <option value="960" selected>960 px (recommended for tiny defects)</option>
+              <option value="1280">1280 px (high detail / slower)</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="inspectBtn" class="primary" disabled>Run Damage Inspection</button>
+        <div id="statusMsg" class="alert hidden"></div>
+
+        <div class="alert info" style="margin-top: 1.1rem; font-size: 0.78rem;">
+          <strong>Scope &amp; Honesty Note:</strong> Visual RGB inspection only. Detects visible exterior surface cues
+          (<code>crack</code>, <code>scratch</code>, <code>white_spot</code>, <code>edge_chip</code>, <code>surface_smudge</code>).
+          Cannot verify internal electronics, digitizer touch response, or battery health.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-box" id="previewBox">
+          <span>Upload a smartphone image to inspect defects</span>
+        </div>
+
+        <div id="resultsPanel" class="hidden">
+          <div class="metrics">
+            <div class="metric"><div class="label">Detections</div><div class="val" id="mDet">—</div></div>
+            <div class="metric"><div class="label">Triage Proxy</div><div class="val" id="mTriage">—</div></div>
+            <div class="metric"><div class="label">Blur Score</div><div class="val" id="mBlur">—</div></div>
+            <div class="metric"><div class="label">Glare %</div><div class="val" id="mGlare">—</div></div>
+          </div>
+
+          <div id="qualityWarnings"></div>
+          <div id="triageSummary" class="alert info"></div>
+
+          <table>
+            <thead>
+              <tr><th>Defect Class</th><th>Confidence</th><th>Region</th><th>Area %</th><th>BBox (xyxy)</th></tr>
+            </thead>
+            <tbody id="detTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const fileLabel = document.getElementById('fileLabel');
+    const inspectBtn = document.getElementById('inspectBtn');
+    const previewBox = document.getElementById('previewBox');
+    const statusMsg = document.getElementById('statusMsg');
+    const resultsPanel = document.getElementById('resultsPanel');
+    const healthBadge = document.getElementById('healthBadge');
+    let selectedFile = null;
+
+    async function checkHealth() {
+      try {
+        const res = await fetch('/health');
+        const data = await res.json();
+        if (data.model && data.model.weights_present) {
+          healthBadge.textContent = 'Model Ready';
+          healthBadge.className = 'badge ok';
+        } else {
+          healthBadge.textContent = 'Awaiting Trained best.pt Weights';
+          healthBadge.className = 'badge warn';
+        }
+      } catch {
+        healthBadge.textContent = 'API Offline';
+        healthBadge.className = 'badge';
+      }
+    }
+    checkHealth();
+
+    function showMsg(text, kind) {
+      statusMsg.textContent = text;
+      statusMsg.className = `alert ${kind}`;
+    }
+
+    function setFile(f) {
+      if (!f) return;
+      selectedFile = f;
+      fileLabel.textContent = `${f.name} (${(f.size / 1024 / 1024).toFixed(2)} MB)`;
+      inspectBtn.disabled = false;
+      const url = URL.createObjectURL(f);
+      previewBox.innerHTML = `<img src="${url}" alt="Preview" />`;
+      statusMsg.className = 'alert hidden';
+      resultsPanel.classList.add('hidden');
+    }
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => setFile(e.target.files[0]));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault(); dropzone.classList.remove('drag');
+      setFile(e.dataTransfer.files[0]);
+    });
+
+    inspectBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+      inspectBtn.disabled = true;
+      showMsg('Running image quality validation and YOLO inference…', 'info');
+      const fd = new FormData();
+      fd.append('file', selectedFile);
+      const clahe = document.getElementById('claheToggle').checked;
+      const imgsz = document.getElementById('imgszSelect').value;
+
+      try {
+        const res = await fetch(`/inspect?apply_clahe=${clahe}&imgsz=${imgsz}`, { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          const msg = typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail);
+          showMsg(`Inspection stopped (${res.status}): ${msg}`, 'err');
+          inspectBtn.disabled = false;
+          return;
+        }
+        statusMsg.className = 'alert hidden';
+        previewBox.innerHTML = `<img src="${data.annotated_image_url}?t=${Date.now()}" alt="Annotated" />`;
+        document.getElementById('mDet').textContent = data.assessment.total_detections;
+        document.getElementById('mTriage').textContent = data.assessment.visual_triage_level.replace(/_/g, ' ');
+        document.getElementById('mBlur').textContent = data.quality.blur_score;
+        document.getElementById('mGlare').textContent = `${data.quality.glare_pct}%`;
+
+        const qw = document.getElementById('qualityWarnings');
+        qw.innerHTML = (data.quality.warnings || [])
+          .map(w => `<div class="alert warn"><strong>Quality Warning:</strong> ${w}</div>`)
+          .join('');
+
+        document.getElementById('triageSummary').innerHTML =
+          `<strong>Next Step:</strong> ${data.assessment.recommended_next_step}<br/><span style="opacity:0.85">${data.assessment.triage_basis}</span>`;
+
+        const tb = document.getElementById('detTableBody');
+        if (!data.detections.length) {
+          tb.innerHTML = `<tr><td colspan="5" style="color:var(--muted)">No defects detected above threshold.</td></tr>`;
+        } else {
+          tb.innerHTML = data.detections.map(d => `
+            <tr>
+              <td><strong>${d.class_name}</strong></td>
+              <td>${(d.confidence * 100).toFixed(1)}%</td>
+              <td>${d.region}</td>
+              <td>${d.bbox_area_pct.toFixed(2)}%</td>
+              <td><code>[${d.bbox_xyxy.join(', ')}]</code></td>
+            </tr>`).join('');
+        }
+        resultsPanel.classList.remove('hidden');
+      } catch (err) {
+        showMsg(`Request failed: ${err}`, 'err');
+      } finally {
+        inspectBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

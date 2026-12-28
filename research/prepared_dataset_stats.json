@@ -1,0 +1,46 @@
+{
+  "total_images": 3647,
+  "images_by_split": {
+    "train": 2552,
+    "val": 548,
+    "test": 547
+  },
+  "negative_bg_images_by_split": {
+    "test": 143,
+    "train": 464,
+    "val": 170
+  },
+  "boxes_by_split": {
+    "train": {
+      "scratch": 1579,
+      "crack": 1297,
+      "white_spot": 599,
+      "edge_chip": 222,
+      "surface_smudge": 1231
+    },
+    "val": {
+      "crack": 235,
+      "scratch": 267,
+      "white_spot": 109,
+      "edge_chip": 65,
+      "surface_smudge": 260
+    },
+    "test": {
+      "scratch": 298,
+      "crack": 243,
+      "white_spot": 147,
+      "edge_chip": 51,
+      "surface_smudge": 261
+    }
+  },
+  "total_boxes_by_class": {
+    "scratch": 2144,
+    "crack": 1775,
+    "white_spot": 855,
+    "edge_chip": 338,
+    "surface_smudge": 1752
+  },
+  "unique_cluster_groups": 2078,
+  "leaked_groups_across_splits": 0,
+  "ood_datacluster_valid_images": 298
+}
