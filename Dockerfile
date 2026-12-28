@@ -15,6 +15,7 @@ COPY requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY configs/ configs/
+COPY research/prepared_dataset_stats.json research/validation_metrics.json research/
 COPY src/ src/
 COPY api/ api/
 COPY frontend/ frontend/

@@ -1,5 +1,7 @@
 # SmartInspect AI
 
+[![CI](https://github.com/priyanshudwivedi9068-eng/SmartInspect-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/priyanshudwivedi9068-eng/SmartInspect-AI/actions/workflows/ci.yml)
+
 **Computer Vision-Based Smartphone Damage Detection & Inspection System**
 
 > Focused, reproducible ML Engineering portfolio project for smartphone refurbishment, resale grading, and electronics visual quality assurance. Built on real, audited public datasets with honest leakage controls, cross-domain evaluation, and modular FastAPI deployment. *(Scope note: intentionally pure Computer Vision — no RAG/LLM chatbot.)*

@@ -84,3 +84,8 @@ def test_api_health_and_validation() -> None:
     # Unknown inspection ID returns 404
     r_miss = client.get("/inspection/does-not-exist")
     assert r_miss.status_code == 404
+
+    # Real audited dataset stats endpoint returns verified metrics
+    r_stats = client.get("/stats")
+    assert r_stats.status_code == 200
+    assert r_stats.json()["prepared_yolo"]["leaked_groups_across_splits"] == 0

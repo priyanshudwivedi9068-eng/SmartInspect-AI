@@ -101,6 +101,29 @@ def health() -> dict[str, Any]:
     }
 
 
+@app.get("/stats")
+def dataset_stats() -> dict[str, Any]:
+    """Return real verified dataset preparation & validation summaries."""
+    prep_path = ROOT / "research" / "prepared_dataset_stats.json"
+    val_path = ROOT / "research" / "validation_metrics.json"
+    out: dict[str, Any] = {}
+    if prep_path.exists():
+        out["prepared_yolo"] = json.loads(prep_path.read_text(encoding="utf-8"))
+    if val_path.exists():
+        v = json.loads(val_path.read_text(encoding="utf-8"))
+        out["validation_highlights"] = {
+            "raw_images_audited": v["ssgd"]["total_images"] + v["msd"]["total_images"] + v["datacluster"]["total_images"],
+            "ssgd_defect_boxes": v["ssgd"]["total_defect_boxes_excl_ok"],
+            "ssgd_fold1_leakage_lb101_pct": v["ssgd"]["official_json_audit"]["lb101"]["fold1_prefix_leakage_pct"],
+            "ssgd_fold1_leakage_lb201_pct": v["ssgd"]["official_json_audit"]["lb201"]["fold1_prefix_leakage_pct"],
+            "msd_exact_md5_dups": v["duplicates_and_leakage"]["exact_md5_duplicate_groups"],
+            "msd_phash_near_dups": v["duplicates_and_leakage"]["phash_pairs_by_dataset"].get("MSD==MSD", 0),
+            "datacluster_exif_non_default": v["datacluster"]["exif_non_default_orientation"],
+            "datacluster_corrupt_images": v["datacluster"]["issues"].get("corrupt_images", 0),
+        }
+    return out
+
+
 @app.post("/upload")
 async def upload_image(file: UploadFile = File(...)) -> dict[str, Any]:
     ext = _validate_upload_extension(file.filename)

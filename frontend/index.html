@@ -133,7 +133,10 @@
           </label>
         </div>
 
-        <button id="inspectBtn" class="primary" disabled>Run Damage Inspection</button>
+        <div style="display:grid; gap:0.55rem;">
+          <button id="qualityBtn" class="primary" style="background:linear-gradient(135deg,#10b981,#059669);" disabled>Check Image Quality (OpenCV)</button>
+          <button id="inspectBtn" class="primary" disabled>Run Damage Inspection (YOLO)</button>
+        </div>
         <div id="statusMsg" class="alert hidden"></div>
 
         <div class="alert info" style="margin-top: 1.1rem; font-size: 0.78rem;">
@@ -168,12 +171,26 @@
         </div>
       </div>
     </div>
+
+    <div class="card" style="margin-top: 1.25rem;" id="statsCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+        <h2 style="font-size:1.05rem;">Verified Dataset Pipeline Summary</h2>
+        <span style="font-size:0.78rem; color:var(--muted);">Live from <code>GET /stats</code></span>
+      </div>
+      <div class="metrics" id="datasetMetrics">
+        <div class="metric"><div class="label">Images Audited</div><div class="val" id="sAudited">—</div></div>
+        <div class="metric"><div class="label">YOLO Split (Tr/Va/Te)</div><div class="val" id="sSplit">—</div></div>
+        <div class="metric"><div class="label">Defect Boxes (5 cls)</div><div class="val" id="sBoxes">—</div></div>
+        <div class="metric"><div class="label">Cross-Split Leaks</div><div class="val" id="sLeaks" style="color:var(--ok);">—</div></div>
+      </div>
+    </div>
   </div>
 
   <script>
     const fileInput = document.getElementById('fileInput');
     const dropzone = document.getElementById('dropzone');
     const fileLabel = document.getElementById('fileLabel');
+    const qualityBtn = document.getElementById('qualityBtn');
     const inspectBtn = document.getElementById('inspectBtn');
     const previewBox = document.getElementById('previewBox');
     const statusMsg = document.getElementById('statusMsg');
@@ -197,7 +214,23 @@
         healthBadge.className = 'badge';
       }
     }
+    async function loadStats() {
+      try {
+        const res = await fetch('/stats');
+        const data = await res.json();
+        const p = data.prepared_yolo;
+        const v = data.validation_highlights;
+        if (v) document.getElementById('sAudited').textContent = v.raw_images_audited.toLocaleString();
+        if (p) {
+          document.getElementById('sSplit').textContent = `${p.images_by_split.train}/${p.images_by_split.val}/${p.images_by_split.test}`;
+          const totalBoxes = Object.values(p.total_boxes_by_class || {}).reduce((a, b) => a + b, 0);
+          document.getElementById('sBoxes').textContent = totalBoxes.toLocaleString();
+          document.getElementById('sLeaks').textContent = p.leaked_groups_across_splits;
+        }
+      } catch {}
+    }
     checkHealth();
+    loadStats();
 
     function showMsg(text, kind) {
       statusMsg.textContent = text;
@@ -208,6 +241,7 @@
       if (!f) return;
       selectedFile = f;
       fileLabel.textContent = `${f.name} (${(f.size / 1024 / 1024).toFixed(2)} MB)`;
+      qualityBtn.disabled = false;
       inspectBtn.disabled = false;
       const url = URL.createObjectURL(f);
       previewBox.innerHTML = `<img src="${url}" alt="Preview" />`;
@@ -222,6 +256,41 @@
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault(); dropzone.classList.remove('drag');
       setFile(e.dataTransfer.files[0]);
+    });
+
+    qualityBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+      qualityBtn.disabled = true;
+      showMsg('Running EXIF-safe decoding and OpenCV image quality checks…', 'info');
+      const fd = new FormData();
+      fd.append('file', selectedFile);
+      try {
+        const res = await fetch('/upload', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          const msg = typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail);
+          showMsg(`Quality check failed (${res.status}): ${msg}`, 'err');
+          return;
+        }
+        document.getElementById('mDet').textContent = 'N/A';
+        document.getElementById('mTriage').textContent = 'Quality OK';
+        document.getElementById('mBlur').textContent = data.quality.blur_score;
+        document.getElementById('mGlare').textContent = `${data.quality.glare_pct}%`;
+        const qw = document.getElementById('qualityWarnings');
+        qw.innerHTML = (data.quality.warnings || [])
+          .map(w => `<div class="alert warn"><strong>Quality Warning:</strong> ${w}</div>`)
+          .join('');
+        document.getElementById('triageSummary').innerHTML =
+          `<strong>Resolution:</strong> ${data.quality.width}×${data.quality.height} px | <strong>Mean Luma:</strong> ${data.quality.mean_luma} | <strong>Size:</strong> ${data.quality.file_size_mb} MB<br/><span style="opacity:0.85">OpenCV quality validation passed. Place trained <code>best.pt</code> in <code>models/detection/</code> to run YOLO defect localization.</span>`;
+        document.getElementById('detTableBody').innerHTML =
+          `<tr><td colspan="5" style="color:var(--muted)">Quality-check only (model weights pending Phase 4 GPU training).</td></tr>`;
+        resultsPanel.classList.remove('hidden');
+        showMsg('OpenCV quality check passed!', 'info');
+      } catch (err) {
+        showMsg(`Request failed: ${err}`, 'err');
+      } finally {
+        qualityBtn.disabled = false;
+      }
     });
 
     inspectBtn.addEventListener('click', async () => {
