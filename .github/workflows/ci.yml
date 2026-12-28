@@ -24,4 +24,4 @@ jobs:
           pip install numpy pandas pillow opencv-python-headless PyYAML fastapi uvicorn python-multipart pydantic pytest httpx
 
       - name: Run unit and API integration tests
-        run: pytest -q
+        run: python -m pytest -q
